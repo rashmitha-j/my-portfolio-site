@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import { Link, matchPath, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -16,7 +17,7 @@ import { ArrowIcon, EASE, ProjectImage, Reveal, imageLayoutId } from "./shared.j
 import ProjectPage from "./ProjectPage.jsx";
 
 const easeFn = cubicBezier(...EASE);
-const NAV_OFFSET = 80; // matches scroll-padding-top in styles.css
+const NAV_OFFSET = 80;
 const INTRO_KEY = "intro-seen";
 const HOME_TITLE = document.title;
 
@@ -29,7 +30,6 @@ function shouldShowIntro() {
   }
 }
 
-// Full-screen "RJ" card shown on the first visit of a session, then slides up to reveal the page
 function Intro({ show }) {
   return (
     <AnimatePresence>
@@ -79,7 +79,6 @@ function useScrolled(threshold = 8) {
   return scrolled;
 }
 
-// Tweens window scroll position; returns a function that cancels it
 function scrollWindowTo(from, to, duration) {
   let frame;
   const start = performance.now();
@@ -92,7 +91,6 @@ function scrollWindowTo(from, to, duration) {
   return () => cancelAnimationFrame(frame);
 }
 
-// Eased scrolling for in-page links (navbar, hero buttons, footer)
 function useSmoothAnchors() {
   const reduce = useReducedMotion();
   useEffect(() => {
@@ -116,13 +114,11 @@ function useSmoothAnchors() {
       } else {
         cancel = scrollWindowTo(from, to, Math.min(1.2, 0.6 + Math.abs(to - from) / 4000));
       }
-      // Move focus for keyboard and screen-reader users without jumping the scroll
       target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
     }
 
     document.addEventListener("click", onClick);
-    // Let the user take over mid-scroll
     window.addEventListener("wheel", stop, { passive: true });
     window.addEventListener("touchstart", stop, { passive: true });
     window.addEventListener("keydown", stop);
@@ -136,7 +132,6 @@ function useSmoothAnchors() {
   }, [reduce]);
 }
 
-// Small dot that trails the pointer and grows over links and buttons (mouse users only)
 function CursorDot() {
   const [enabled, setEnabled] = useState(false);
   const [hovering, setHovering] = useState(false);
@@ -295,7 +290,6 @@ const photoIn = {
   show: (delay) => ({ opacity: 1, scale: 1, transition: { duration: 0.9, ease: EASE, delay } }),
 };
 
-// Entrance order: eyebrow → name letter by letter → tagline → buttons → photo
 function Hero({ ready }) {
   const reduce = useReducedMotion();
   const motionProps = (variants, delay) => ({
@@ -359,9 +353,6 @@ function Hero({ ready }) {
   );
 }
 
-// `returning` is the slug whose detail page is closing: only that card's screenshot animates
-// (flying back from the detail header). Every other card snaps, so a card whose layoutId was
-// briefly borrowed by a "Next project" thumbnail never flies across the screen.
 function Work({ returning }) {
   return (
     <section id="work" className="section">
@@ -384,7 +375,6 @@ function Work({ returning }) {
               </m.div>
               <div className="project-body">
                 <h3>
-                  {/* Stretched link: the whole card opens the detail page; the buttons sit above it */}
                   <Link
                     to={`/projects/${project.slug}`}
                     state={{ depth: 1, fromHome: true }}
@@ -403,12 +393,15 @@ function Work({ returning }) {
                   <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
                     GitHub <ArrowIcon />
                   </a>
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-                    Live Demo
-                    <span className="demo-arrow">
-                      <ArrowIcon />
-                    </span>
-                  </a>
+
+                  {project.demo && (
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                      Live Demo
+                      <span className="demo-arrow">
+                        <ArrowIcon />
+                      </span>
+                    </a>
+                  )}
                 </div>
               </div>
             </Reveal>
@@ -558,7 +551,6 @@ export default function App() {
     } catch (e) {}
     const root = document.documentElement;
     root.style.overflow = "hidden";
-    // Start the page entrance as the intro begins sliding away so the two overlap
     const timer = setTimeout(() => {
       setShowIntro(false);
       setReady(true);
@@ -574,8 +566,6 @@ export default function App() {
   const reduce = useReducedMotion();
   const homeRef = useRef(null);
 
-  // While a project is open: lock the home page's scroll (it keeps its position underneath),
-  // hide it from keyboard and screen readers, and let Escape close the project
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("lock-scroll", Boolean(project));
@@ -631,8 +621,6 @@ export default function App() {
   );
 }
 
-// Reads /projects/:slug from the URL and works out how the detail page should open and close.
-// History state carries `depth` (how many project pages deep we are) and `fromHome`.
 function useProjectRoute() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -642,8 +630,6 @@ function useProjectRoute() {
   const next = project ? projects[(index + 1) % projects.length] : null;
   const state = location.state || {};
 
-  // Remember which project just closed, during the same render as the close, so its card
-  // gets the fly-back transition. Cleared again once the animation has finished.
   const [shown, setShown] = useState(project?.slug ?? null);
   const [returning, setReturning] = useState(null);
   const current = project?.slug ?? null;
@@ -651,13 +637,13 @@ function useProjectRoute() {
     setReturning(current === null ? shown : null);
     setShown(current);
   }
+
   useEffect(() => {
     if (!returning) return;
     const timer = setTimeout(() => setReturning(null), 1000);
     return () => clearTimeout(timer);
   }, [returning]);
 
-  // Unknown project slug: go home
   useEffect(() => {
     if (slug && !project) navigate("/", { replace: true });
   }, [slug, project, navigate]);
@@ -665,21 +651,18 @@ function useProjectRoute() {
   const closeRef = useRef();
   closeRef.current = () => {
     if (state.fromHome && state.depth) {
-      // Rewind to the home entry so the back button history stays clean
       navigate(-state.depth);
     } else {
-      // Opened directly from a link: there's no home entry behind it, so replace this one
       navigate("/", { replace: true });
     }
   };
-  // Stable function identity for effects and props
+
   const [close] = useState(() => () => closeRef.current());
 
   return {
     project,
     next,
     returning,
-    // Pages opened by clicking inside the site animate the image; a direct visit just fades in
     animateImage: Boolean(state.depth),
     nextState: { depth: (state.depth || 0) + 1, fromHome: Boolean(state.fromHome) },
     close,
