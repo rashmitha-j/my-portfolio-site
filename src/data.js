@@ -1,6 +1,4 @@
 
-// Edit this file to update the portfolio's content.
-
 export const profile = {
   name: "Rashmitha J",
   initials: "RJ",
@@ -47,31 +45,21 @@ export const projects = [
       "REST API integration between frontend and backend.",
     ],
     stack: [
-      "React 19",
-      "Vite",
-      "Tailwind CSS",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Mongoose",
-      "JWT",
-      "Razorpay",
+      "React 19", "Vite", "Tailwind CSS", "Node.js", "Express.js",
+      "MongoDB", "Mongoose", "JWT", "Razorpay",
     ],
     challenges: [
       {
         title: "Secure authentication",
-        detail:
-          "Implemented JWT-based authentication to protect user-specific functionality and API routes.",
+        detail: "Implemented JWT-based authentication to protect user-specific functionality and API routes.",
       },
       {
         title: "Payment integration",
-        detail:
-          "Integrated Razorpay checkout alongside cash on delivery to support different payment methods.",
+        detail: "Integrated Razorpay checkout alongside cash on delivery to support different payment methods.",
       },
       {
         title: "Full-stack integration",
-        detail:
-          "Connected the React frontend with Express APIs and MongoDB to manage products, carts and orders.",
+        detail: "Connected the React frontend with Express APIs and MongoDB to manage products, carts and orders.",
       },
     ],
   },
@@ -101,33 +89,21 @@ export const projects = [
       "Cloud-based deployment.",
     ],
     stack: [
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "Node.js",
-      "Express.js",
-      "MongoDB Atlas",
-      "Stripe",
-      "Cloudinary",
-      "JWT",
-      "Render",
-      "Vercel",
+      "React", "Vite", "Tailwind CSS", "Node.js", "Express.js",
+      "MongoDB Atlas", "Stripe", "Cloudinary", "JWT", "Render", "Vercel",
     ],
     challenges: [
       {
         title: "Payment integration",
-        detail:
-          "Integrated Stripe checkout and webhook handling to support online grocery purchases.",
+        detail: "Integrated Stripe checkout and webhook handling to support online grocery purchases.",
       },
       {
         title: "Backend development",
-        detail:
-          "Developed backend APIs using Express.js and MongoDB to manage application data and orders.",
+        detail: "Developed backend APIs using Express.js and MongoDB to manage application data and orders.",
       },
       {
         title: "Deployment",
-        detail:
-          "Deployed the frontend and backend using Vercel and Render.",
+        detail: "Deployed the frontend and backend using Vercel and Render.",
       },
     ],
   },
@@ -157,32 +133,21 @@ export const projects = [
       "Responsive React frontend.",
     ],
     stack: [
-      "React",
-      "Vite",
-      "Node.js",
-      "Express.js",
-      "MongoDB Atlas",
-      "AWS S3",
-      "AWS SDK",
-      "Multer",
-      "Vercel",
-      "Render",
+      "React", "Vite", "Node.js", "Express.js", "MongoDB Atlas",
+      "AWS S3", "AWS SDK", "Multer", "Vercel", "Render",
     ],
     challenges: [
       {
         title: "Cloud image storage",
-        detail:
-          "Integrated Amazon S3 to securely store uploaded donation images using cloud storage and signed URLs.",
+        detail: "Integrated Amazon S3 to securely store uploaded donation images using cloud storage and signed URLs.",
       },
       {
         title: "Donation management",
-        detail:
-          "Designed backend APIs and MongoDB schemas to manage donation details, quantities, locations and statuses.",
+        detail: "Designed backend APIs and MongoDB schemas to manage donation details, quantities, locations and statuses.",
       },
       {
         title: "Cloud deployment",
-        detail:
-          "Deployed the frontend and backend separately using Vercel and Render.",
+        detail: "Deployed the frontend and backend separately using Vercel and Render.",
       },
     ],
   },
@@ -209,28 +174,98 @@ export const projects = [
       "Database testing and authentication checks.",
     ],
     stack: [
-      "Python",
-      "OpenCV",
-      "YuNet",
-      "SFace",
-      "Face Recognition",
-      "Computer Vision",
+      "Python", "OpenCV", "YuNet", "SFace", "Face Recognition", "Computer Vision",
     ],
     challenges: [
       {
         title: "Facial verification",
-        detail:
-          "Integrated face detection and recognition to add biometric verification to the authentication process.",
+        detail: "Integrated face detection and recognition to add biometric verification to the authentication process.",
       },
       {
         title: "Liveness detection",
-        detail:
-          "Implemented eye-blink detection to help prevent authentication using static photographs.",
+        detail: "Implemented eye-blink detection to help prevent authentication using static photographs.",
       },
       {
         title: "Testing",
-        detail:
-          "Validated database authentication and liveness detection with automated tests.",
+        detail: "Validated database authentication and liveness detection with automated tests.",
+      },
+    ],
+  },
+
+  {
+    slug: "nexora-ai",
+    name: "Nexora AI",
+    image: "/nexora.jpg",
+    description:
+      "AI-powered web application focused on delivering intelligent functionality through a modern web interface.",
+    summary:
+      "An AI-focused application demonstrating the integration of artificial intelligence into a web project.",
+    tags: ["AI", "Web Development", "Full-Stack Development"],
+    github: "https://github.com/rashmitha-j/Nexora-AI",
+    demo: "https://nexora-ai-jcdz.onrender.com",
+    overview: [
+      "Nexora AI is an AI-focused web application developed to explore the integration of intelligent functionality into a web-based experience.",
+      "The project demonstrates the development and deployment of an AI-oriented application.",
+    ],
+    features: [
+      "AI-focused web application.",
+      "Interactive web interface.",
+      "Deployed application accessible through a live URL.",
+    ],
+    stack: [
+      "Web Development", "Artificial Intelligence",
+    ],
+    challenges: [
+      {
+        title: "AI application development",
+        detail: "Worked on developing a web application centered around AI-powered functionality.",
+      },
+      {
+        title: "Deployment",
+        detail: "Published the application online to make it accessible through a live deployment.",
+      },
+    ],
+  },
+
+  {
+    slug: "documind-ai",
+    name: "DocuMind AI",
+    image: "/documind.png",
+    description:
+      "AI-powered PDF question-answering application that lets users upload documents, ask questions and receive answers with relevant citations.",
+    summary:
+      "A document intelligence application that uses retrieval-augmented generation to answer questions from PDFs.",
+    tags: ["Next.js", "TypeScript", "Python", "FastAPI", "Gemini", "RAG"],
+    github: "https://github.com/rashmitha-j/DocuMind-AI",
+    demo: "https://docu-mind-ai-delta.vercel.app/",
+    overview: [
+      "DocuMind AI is a private PDF question-answering application designed to help users understand documents through natural-language questions.",
+      "Users can upload PDF documents, ask questions about their content and receive AI-generated answers with relevant citations.",
+    ],
+    features: [
+      "PDF document upload.",
+      "Natural-language questions about uploaded documents.",
+      "AI-generated answers grounded in document content.",
+      "Relevant citations in generated answers.",
+      "Retrieval-augmented generation workflow.",
+      "User authentication and document isolation.",
+    ],
+    stack: [
+      "Next.js", "TypeScript", "Python", "FastAPI",
+      "PostgreSQL", "Google Gemini", "LlamaIndex", "RAG",
+    ],
+    challenges: [
+      {
+        title: "Document processing",
+        detail: "Worked with PDF parsing and document content processing to make uploaded information searchable.",
+      },
+      {
+        title: "Retrieval-augmented generation",
+        detail: "Designed a retrieval-based workflow to ground AI answers in the uploaded document content.",
+      },
+      {
+        title: "Private document access",
+        detail: "Focused on authentication and user isolation for private document interactions.",
       },
     ],
   },
@@ -265,51 +300,31 @@ export const skills = [
   {
     group: "Frontend",
     items: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "React.js",
-      "Vite",
-      "Tailwind CSS",
+      "HTML", "CSS", "JavaScript", "React.js", "Vite", "Tailwind CSS",
     ],
   },
   {
     group: "Backend",
     items: [
-      "Node.js",
-      "Express.js",
-      "REST APIs",
-      "JWT Authentication",
+      "Node.js", "Express.js", "REST APIs", "JWT Authentication",
     ],
   },
   {
     group: "Languages",
     items: [
-      "C++",
-      "Java",
-      "Python",
-      "JavaScript",
-      "SQL",
+      "C++", "Java", "Python", "JavaScript", "SQL",
     ],
   },
   {
     group: "Databases",
     items: [
-      "MongoDB",
-      "MongoDB Atlas",
-      "MySQL",
-      "PostgreSQL",
+      "MongoDB", "MongoDB Atlas", "MySQL", "PostgreSQL",
     ],
   },
   {
     group: "Cloud & Tools",
     items: [
-      "AWS S3",
-      "Git",
-      "GitHub",
-      "Vercel",
-      "Render",
-      "Postman",
+      "AWS S3", "Git", "GitHub", "Vercel", "Render", "Postman",
     ],
   },
   {
@@ -334,8 +349,7 @@ export const achievements = [
   {
     stat: "SIH 2026",
     title: "Smart India Hackathon",
-    detail:
-      "Participated as a Frontend Developer.",
+    detail: "Participated as a Frontend Developer.",
   },
   {
     stat: "GSSoC 2026",
